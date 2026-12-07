@@ -10,6 +10,5 @@
 		"testPlan": {
 			"contentFile": "Build_Board_config/JobYamls/job_QCS8275"
 		}
-	},
-	
+	}	
 ]
