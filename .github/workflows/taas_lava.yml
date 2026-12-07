@@ -1,6 +1,6 @@
 # Runs TaaS/LAVA tests for pull requests and supports manual execution.
 # When an unmerged PR is closed, the workflow finds and aborts its active TaaS jobs.
-name: TaaS Check Run
+name: TaaS LAVA Check Run
 # Start tests for new or updated PR revisions. The closed event is included
 # so external TaaS jobs can be explicitly aborted when a PR is abandoned.
 'on':
@@ -25,16 +25,16 @@ env:
 # cancels the older workflow run so stale revisions are not processed further.
 # Note: canceling this runner does not itself abort an already submitted TaaS job.
 concurrency:
-  group: 'taas-${{ github.event.pull_request.number || github.ref }}'
+  group: 'taas-lava-${{ github.event.pull_request.number || github.ref }}'
   cancel-in-progress: true
 jobs:
   # This single job handles two paths:
   # 1. Submit, monitor, and report TaaS jobs for normal execution events.
   # 2. Find and abort active TaaS jobs when an unmerged PR is closed.
-  taas:
+  taas_lava:
     name: >-
       ${{ github.event_name == 'pull_request' && github.event.action == 'closed'
-      && 'Abort TaaS jobs' || 'TaaS Jobs' }}
+      && 'Abort TaaS LAVA jobs' || 'TaaS LAVA Jobs' }}
     runs-on: ubuntu-latest
     steps:
       # The checkout and all execution steps are skipped for the PR-close path.
