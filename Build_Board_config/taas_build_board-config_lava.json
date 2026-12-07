@@ -1,0 +1,15 @@
+[
+	{
+		"board": "CQ2390M",
+		"testPlan": {
+			"contentFile": "Build_Board_config/JobYamls/job_shikra-TDC0000359L8"
+		}
+	},
+	{
+		"board": "QCS8275",
+		"testPlan": {
+			"contentFile": "Build_Board_config/JobYamls/job_QCS8275"
+		}
+	},
+	
+]
