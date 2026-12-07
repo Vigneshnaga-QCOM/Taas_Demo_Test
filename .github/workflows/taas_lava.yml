@@ -53,7 +53,7 @@ jobs:
           python3 - <<'EOF'
           import json, pathlib, sys
 
-          config_path = pathlib.Path("${TAAS_CONFIG_PATH}")
+          config_path = pathlib.Path("${{env.TAAS_CONFIG_PATH}}")
           config = json.loads(config_path.read_text())
 
           injected = 0
